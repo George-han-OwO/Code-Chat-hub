@@ -1,0 +1,2719 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 白天模式 - 清新现代配色 */
+body.day-mode {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --accent-color: #3b82f6;
+    --hover-color: #2563eb;
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* 黑夜模式（月亮模式）- 黑白配色 */
+body.night-mode {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --border-color: #333333;
+    --accent-color: #ffffff;
+    --hover-color: #f0f0f0;
+    --card-bg: #1a1a1a;
+    --input-bg: #1a1a1a;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+    
+    /* 纯黑背景 */
+    background: #000000;
+    background-attachment: fixed;
+}
+
+/* 极昼模式（闪电模式）- 黑白配色 + 蓝色勾边 */
+body.extreme-mode {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --border-color: #333333;
+    --accent-color: #ffffff;
+    --hover-color: #f0f0f0;
+    --card-bg: #1a1a1a;
+    --input-bg: #1a1a1a;
+    --shadow: 0 0 20px rgba(0, 100, 255, 0.3), 0 0 30px rgba(0, 100, 255, 0.2);
+    
+    /* 纯黑背景 */
+    background: #0a0a0a;
+    background-attachment: fixed;
+}
+
+/* 应用当前模式的样式 */
+body {
+    background-color: var(--bg-primary, #f5f7fa);
+    color: var(--text-primary, #333);
+}
+/* 主要容器样式 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+/* 极昼模式下的容器特殊样式 */
+body.extreme-mode .container {
+    background: #1a1a1a;
+    border-radius: 15px;
+    border: 2px solid #0066ff;
+    box-shadow: 0 0 30px rgba(0, 102, 255, 0.3), 0 0 50px rgba(0, 102, 255, 0.1);
+}
+
+/* 极昼模式下的导航栏特殊样式 */
+body.extreme-mode .navbar {
+    background: #1a1a1a;
+    border: 2px solid #0066ff;
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.3), 0 0 30px rgba(0, 102, 255, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* 极昼模式下的导航栏特殊样式 */
+body.extreme-mode .navbar {
+    background: linear-gradient(135deg, rgba(10, 10, 26, 0.95), rgba(16, 16, 37, 0.95));
+    border: 1px solid rgba(0, 184, 212, 0.4);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.15);
+}
+
+/* 月亮模式下的导航栏白色阴影效果 */
+body.night-mode .navbar {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.logo i {
+    margin-right: 10px;
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #007bff;
+    background-color: #f0f8ff;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 主题切换器样式 */
+.theme-switcher {
+    display: flex;
+    gap: 5px;
+    margin-right: 20px;
+}
+
+.theme-btn {
+    background: none;
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.theme-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+/* 月亮按钮激活状态时图标为黑色 */
+.theme-btn.active#theme-night {
+    color: #000000;
+}
+
+.wallet-info {
+    display: flex;
+    align-items: center;
+}
+
+.token-balance {
+    display: flex;
+    align-items: center;
+    background-color: #f0f8ff;
+    color: #007bff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.token-balance i {
+    margin-right: 5px;
+    color: #ffc107;
+}
+
+.btn-connect {
+    background: var(--accent-color);
+    color: #000000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-connect:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+/* 极昼模式下的按钮特殊样式 */
+body.extreme-mode .btn-connect {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-connect:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.5);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.btn-connect:hover {
+    background-color: #0056b3;
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #007bff;
+    cursor: pointer;
+}
+
+/* 主要内容区域 */
+.main-content {
+    display: grid;
+    grid-template-columns: 250px 1fr 300px;
+    gap: 20px;
+}
+
+/* 左侧边栏样式 - 极简黑白配色 */
+.sidebar-left {
+    background-color: #f8f9fa;
+    border: 1px solid #000000;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: none;
+    height: fit-content;
+}
+
+.filter-section h3 {
+    margin-bottom: 15px;
+    color: #000000;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.filter-options label {
+    color: #000000;
+    background-color: transparent;
+    border: none;
+}
+
+.filter-options label:hover {
+    background-color: #e9ecef;
+    color: #000000;
+}
+
+/* 深色模式下左侧筛选栏黑白配色 */
+body.night-mode .sidebar-left {
+    background-color: #000000;
+    border: 1px solid #ffffff;
+}
+
+body.extreme-mode .sidebar-left {
+    background-color: #000000;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .filter-section h3,
+body.extreme-mode .filter-section h3 {
+    color: #ffffff;
+}
+
+body.night-mode .filter-options label,
+body.extreme-mode .filter-options label {
+    color: #ffffff;
+}
+
+body.night-mode .filter-options label:hover,
+body.extreme-mode .filter-options label:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+/* 月亮模式下按钮黑白配色 */
+body.night-mode .btn-like,
+body.night-mode .btn-comment {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+}
+
+body.night-mode .btn-like:hover,
+body.night-mode .btn-comment:hover {
+    background-color: #f0f0f0;
+    color: #000000;
+}
+
+body.night-mode .btn-buy {
+    background: linear-gradient(135deg, #000000, #333333);
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-buy:hover {
+    background: linear-gradient(135deg, #333333, #666666);
+}
+
+body.night-mode .btn-publish {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-publish:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-recharge,
+body.night-mode .btn-withdraw {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-recharge:hover,
+body.night-mode .btn-withdraw:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-confirm-recharge,
+body.night-mode .btn-confirm-withdraw {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-confirm-recharge:hover,
+body.night-mode .btn-confirm-withdraw:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-submit-comment {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-submit-comment:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-send {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-send:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-code-action {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-code-action:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-api-config {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-api-config:hover {
+    background-color: #333333;
+}
+
+body.night-mode .btn-test-connection,
+body.night-mode .btn-save-config,
+body.night-mode .btn-reset-config {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body.night-mode .btn-test-connection:hover,
+body.night-mode .btn-save-config:hover,
+body.night-mode .btn-reset-config:hover {
+    background-color: #333333;
+}
+
+body.night-mode .amount-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+}
+
+body.night-mode .amount-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.filter-section {
+    margin-bottom: 30px;
+}
+
+.filter-section h3 {
+    margin-bottom: 15px;
+    color: #495057;
+    font-size: 1.1rem;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-options label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.filter-options label:hover {
+    background-color: #e0e0e0;
+    color: #000000;
+}
+
+.filter-options input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.price-range {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#price-slider {
+    width: 100%;
+    cursor: pointer;
+}
+
+.price-display {
+    text-align: center;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* 中央内容区域 */
+.content-center {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 发布框样式 */
+.publish-box {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.publish-header h3 {
+    margin-bottom: 15px;
+    color: #495057;
+}
+
+#idea-content {
+    min-height: 100px;
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    margin-bottom: 15px;
+    background: #ffffff;
+    color: #333333;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+#idea-content:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 主题模式下的适配 */
+body.night-mode #idea-content {
+    background: #ffffff;
+    color: #333333;
+    border-color: #000000;
+}
+
+body.extreme-mode #idea-content {
+    background: #ffffff;
+    color: #333333;
+    border-color: #000000;
+}
+
+#idea-content:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.3);
+}
+
+/* 极昼模式下的输入框特殊样式 */
+body.extreme-mode #idea-content {
+    background: rgba(16, 16, 37, 0.8);
+    border: 1px solid rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode #idea-content:focus {
+    border-color: #00b8d4;
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.3);
+}
+
+.publish-options {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tech-selector, .price-setting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tech-selector label {
+    color: #1e40af;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+#tech-tag, #idea-price {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.btn-publish {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-left: auto;
+    box-shadow: none;
+}
+
+.btn-publish:hover {
+    background: #333333;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 想法列表样式 - 微信朋友圈风格 */
+.ideas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.idea-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.idea-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* 主题模式下的适配 */
+body.night-mode .idea-card {
+    background: #ffffff;
+    border-color: #334155;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.extreme-mode .idea-card {
+    background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+    border-color: #8b5cf6;
+    box-shadow: 0 2px 12px rgba(139, 92, 246, 0.2);
+}
+
+/* 极昼模式下的卡片悬停效果 */
+body.extreme-mode .idea-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+}
+
+.idea-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #f0f0f0;
+}
+
+.author-details h4 {
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.post-time {
+    font-size: 13px;
+    color: #8c8c8c;
+    font-weight: 400;
+}
+
+.idea-tags {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.tag {
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+}
+
+.tag.javascript {
+    background-color: #f7df1e;
+    color: #000000;
+    border-color: #d4b91c;
+}
+
+.tag.python {
+    background-color: #3776ab;
+    color: white;
+    border-color: #2c5d8a;
+}
+
+.tag.java {
+    background-color: #007396;
+    color: white;
+    border-color: #005a75;
+}
+
+.tag.csharp {
+    background-color: #239120;
+    color: white;
+    border-color: #1c731a;
+}
+
+.tag.web3 {
+    background-color: #345d9d;
+    color: white;
+    border-color: #2a4a7d;
+}
+
+.tag.blockchain {
+    background-color: #627eea;
+    color: white;
+    border-color: #4f64bb;
+}
+
+.price-tag {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 4px rgba(255, 107, 53, 0.3);
+}
+
+.idea-content {
+    margin-bottom: 16px;
+}
+
+.idea-content h3 {
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.idea-content p {
+    color: #4d4d4d;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.idea-content pre {
+    background-color: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.idea-content code {
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+    color: #d63384;
+    font-size: 14px;
+}
+
+/* 月亮模式下想法内容文字颜色 */
+body.night-mode .idea-content h3 {
+    color: #ffffff;
+}
+
+body.night-mode .idea-content p {
+    color: #e0e0e0;
+}
+
+body.night-mode .idea-content pre {
+    background-color: #2a2a2a;
+    border-color: #444444;
+}
+
+body.night-mode .idea-content code {
+    color: #ff79c6;
+}
+
+/* 闪电模式下想法内容文字颜色 */
+body.extreme-mode .idea-content h3 {
+    color: #ffffff;
+}
+
+body.extreme-mode .idea-content p {
+    color: #e0e0e0;
+}
+
+body.extreme-mode .idea-content pre {
+    background-color: #1a1a1a;
+    border-color: #0066ff;
+    box-shadow: 0 0 10px rgba(0, 102, 255, 0.3);
+}
+
+body.extreme-mode .idea-content code {
+    color: #ff79c6;
+}
+
+.idea-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-like, .btn-comment, .btn-buy {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-like, .btn-comment {
+    color: #000000;
+    background-color: transparent;
+    border: 1px solid #000000;
+}
+
+.btn-like:hover, .btn-comment:hover {
+    background-color: #000000;
+    color: #ffffff;
+    transform: none;
+}
+
+.btn-buy {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    margin-left: auto;
+    box-shadow: none;
+}
+
+.btn-buy:hover {
+    background: #333333;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 价格设置区域 */
+.price-setting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 8px 0;
+}
+
+.price-setting label {
+    color: #4d4d4d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.price-input {
+    padding: 6px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 80px;
+    background-color: #fafafa;
+}
+
+.price-input:focus {
+    outline: none;
+    border-color: #007bff;
+    background-color: #ffffff;
+}
+
+/* 右侧边栏样式 */
+.sidebar-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 用户信息卡片 */
+.user-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.user-card-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #007bff;
+}
+
+.user-details h3 {
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.user-balance {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #6c757d;
+}
+
+.user-balance i {
+    color: #ffc107;
+}
+
+#user-token-balance {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.wallet-address {
+    font-size: 0.85rem;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    padding: 8px;
+    border-radius: 5px;
+    word-break: break-all;
+}
+
+/* 虚拟币操作 */
+.token-operations {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.token-operations h3 {
+    margin-bottom: 15px;
+    color: #495057;
+    text-align: center;
+}
+
+.operation-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-recharge, .btn-withdraw {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-recharge {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+}
+
+.btn-recharge:hover {
+    background-color: #333333;
+}
+
+.btn-withdraw {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+}
+
+.btn-withdraw:hover {
+    background-color: #333333;
+}
+
+/* 热门内容 */
+.trending-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.trending-section h3 {
+    margin-bottom: 15px;
+    color: #495057;
+}
+
+.trending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.trending-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.trending-item:hover {
+    background-color: #f8f9fa;
+}
+
+.rank {
+    width: 25px;
+    height: 25px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.trending-info p {
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.trending-price {
+    font-size: 0.85rem;
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 0;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.modal-header h3 {
+    color: #495057;
+}
+
+.close-modal {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #495057;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.payment-options, .withdraw-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.amount-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.amount-btn {
+    padding: 10px;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background-color: transparent;
+    color: #000000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.amount-btn:hover, .amount-btn.selected {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+.custom-amount input, .withdraw-options input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.btn-confirm-recharge, .btn-confirm-withdraw {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-confirm-recharge:hover, .btn-confirm-withdraw:hover {
+    background-color: #333333;
+}
+
+/* AI伴学模块样式 */
+.ai-companion-section {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 代码分析按钮样式 */
+.analyze-button {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+    color: white !important;
+    border: none !important;
+    padding: 8px 16px !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3) !important;
+}
+
+.analyze-button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5) !important;
+    background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+}
+
+.analyze-button:active {
+    transform: translateY(0) !important;
+}
+
+/* 极昼模式下的AI伴学模块特殊样式 */
+body.extreme-mode .ai-companion-section {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(45, 27, 105, 0.95));
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.5), 0 0 40px rgba(6, 214, 160, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.companion-container {
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border-color);
+}
+
+/* 极昼模式下的容器特殊样式 */
+body.extreme-mode .companion-container {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(45, 27, 105, 0.8));
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.2), 0 0 40px rgba(6, 214, 160, 0.1);
+}
+
+.companion-header {
+    padding: 20px;
+    background: var(--bg-primary);
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 极昼模式下的发光效果 */
+body.extreme-mode .companion-header {
+    box-shadow: 0 1px 15px rgba(0, 184, 212, 0.3);
+    border-bottom: 1px solid rgba(0, 184, 212, 0.4);
+}
+
+.companion-header h3 {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 24px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--border-color);
+}
+
+.companion-content {
+    flex: 1;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.character-image {
+    flex: 0 0 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.character-image img {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.character-image img:hover {
+    transform: scale(1.05);
+}
+
+/* 角色动画效果 */
+.pulse-animation {
+    animation: pulse 1s ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+/* 极昼模式下的特殊效果 */
+body.extreme-mode .chat-container {
+    background: linear-gradient(180deg, transparent, rgba(0, 184, 212, 0.05));
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    background-color: var(--bg-primary);
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 为消息添加细微的发光效果 */
+.message.character-message {
+    background-color: var(--accent-color);
+    color: black;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+/* 极昼模式下的发光效果 */
+body.extreme-mode .message.character-message {
+    background: linear-gradient(135deg, #06d6a0, #05c78f);
+    box-shadow: 0 0 15px rgba(6, 214, 160, 0.3);
+}
+
+.message.user-message {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+/* 极昼模式下的特殊样式 */
+body.extreme-mode .message.user-message {
+    background: linear-gradient(135deg, rgba(16, 16, 37, 0.9), rgba(26, 26, 53, 0.9));
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.2);
+    border: 1px solid rgba(0, 184, 212, 0.4);
+}
+
+.character-message {
+    background-color: var(--accent-color);
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.user-message {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+}
+
+/* 极昼模式下的发光效果 */
+body.extreme-mode .chat-input {
+    box-shadow: 0 -1px 10px rgba(0, 184, 212, 0.3);
+    border-top: 1px solid rgba(0, 184, 212, 0.4);
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.btn-send {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-send:hover {
+    background-color: var(--hover-color);
+    transform: scale(1.1);
+}
+
+.code-assistant {
+    border-top: 2px solid var(--border-color);
+    padding: 20px;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 极昼模式下的代码块特殊样式 */
+body.extreme-mode .code-assistant {
+    background: linear-gradient(135deg, rgba(16, 16, 37, 0.95), rgba(26, 26, 53, 0.95));
+    border-top: 1px solid rgba(0, 184, 212, 0.4);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.2);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-header h4 {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.code-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-code-action {
+    padding: 8px 16px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-code-action:hover {
+    background-color: var(--hover-color);
+}
+
+#code-input {
+    flex: 1;
+    min-height: 100px;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.code-output {
+    min-height: 50px;
+    padding: 12px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    overflow-y: auto;
+}
+
+/* 页脚样式 */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--bg-primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+/* 极昼模式下的页脚特殊样式 */
+body.extreme-mode .footer {
+    background: linear-gradient(135deg, rgba(10, 10, 26, 0.95), rgba(16, 16, 37, 0.95));
+    border: 1px solid rgba(0, 184, 212, 0.4);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.15);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 95%;
+        padding: 15px;
+    }
+    
+    .main-content {
+        grid-template-columns: 220px 1fr 280px;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 200px 1fr 250px;
+    }
+    
+    .navbar {
+        padding: 12px 15px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .sidebar-left, .sidebar-right {
+        order: 2;
+    }
+    
+    .content-center {
+        order: 1;
+    }
+    
+    .sidebar-left, .sidebar-right {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 12px;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .logo i {
+        font-size: 1.5rem;
+    }
+    
+    .nav-links {
+        order: 3;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .user-controls {
+        order: 2;
+        width: auto;
+        margin-left: auto;
+    }
+    
+    .theme-switcher {
+        margin-right: 10px;
+    }
+    
+    .btn-connect {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    html {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .navbar {
+        padding: 8px 10px;
+        gap: 10px;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    .logo i {
+        font-size: 1.3rem;
+    }
+    
+    .nav-links {
+        gap: 8px;
+    }
+    
+    .nav-links a {
+        font-size: 0.9rem;
+        padding: 4px 8px;
+    }
+    
+    .user-controls {
+        gap: 10px;
+    }
+    
+    .theme-btn {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .btn-connect {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .publish-options {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .btn-publish {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .idea-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .idea-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .btn-buy {
+        margin-left: 0;
+    }
+    
+    .publish-box {
+        padding: 15px;
+    }
+    
+    #idea-content {
+        min-height: 80px;
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+    
+    .container {
+        padding: 8px;
+    }
+    
+    .navbar {
+        padding: 6px 8px;
+    }
+    
+    .logo {
+        font-size: 1rem;
+    }
+    
+    .nav-links {
+        gap: 6px;
+    }
+    
+    .nav-links a {
+        font-size: 0.85rem;
+        padding: 3px 6px;
+    }
+    
+    .user-controls {
+        gap: 8px;
+    }
+    
+    .theme-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .btn-connect {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .publish-box {
+        padding: 12px;
+    }
+    
+    #idea-content {
+        min-height: 70px;
+        padding: 10px;
+    }
+}
+
+/* Web3相关动画效果 */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+
+.web3-animation {
+    animation: pulse 2s infinite;
+}
+
+/* 添加代码高亮效果 */
+.code-highlight {
+    background: var(--bg-secondary);
+    border-left: 4px solid var(--accent-color);
+    padding: 10px 15px;
+    margin: 15px 0;
+    border-radius: 0 5px 5px 0;
+    font-family: 'Courier New', monospace;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+/* 极昼模式下的代码高亮特殊样式 */
+body.extreme-mode .code-highlight {
+    background: linear-gradient(135deg, rgba(16, 16, 37, 0.8), rgba(26, 26, 53, 0.9));
+    border-left: 4px solid #00b8d4;
+    border: 1px solid rgba(0, 184, 212, 0.3);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.2);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* 为所有卡片类元素添加主题响应效果 */
+.card, .panel, .section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+/* 极昼模式下所有卡片类元素的特殊样式 */
+body.extreme-mode .card,
+body.extreme-mode .panel,
+body.extreme-mode .section {
+    background: linear-gradient(135deg, rgba(16, 16, 37, 0.8), rgba(26, 26, 53, 0.9));
+    border: 1px solid rgba(0, 184, 212, 0.3);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.2), 0 0 30px rgba(103, 58, 183, 0.1);
+}
+
+/* 为按钮添加统一的极光模式样式 */
+body.extreme-mode button:not(.btn-connect):not(.theme-toggle) {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.3);
+    transition: all 0.3s ease;
+}
+
+body.extreme-mode button:not(.btn-connect):not(.theme-toggle):hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.5);
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* 为模态框添加极光模式样式 */
+body.extreme-mode .modal-content {
+    background: linear-gradient(135deg, rgba(16, 16, 37, 0.95), rgba(26, 26, 53, 0.95));
+    border: 1px solid rgba(0, 184, 212, 0.5);
+    box-shadow: 0 0 40px rgba(0, 184, 212, 0.3), 0 0 60px rgba(103, 58, 183, 0.2);
+}
+
+/* 为导航项添加极光模式样式 */
+body.extreme-mode .nav-item {
+    color: #b2ebf2;
+    transition: all 0.3s ease;
+}
+
+body.extreme-mode .nav-item:hover {
+    color: #00b8d4;
+    text-shadow: 0 0 10px rgba(0, 184, 212, 0.5);
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* API配置界面样式 */
+.companion-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-api-config {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-api-config:hover {
+    background: var(--hover-color);
+    transform: scale(1.1);
+}
+
+/* API配置表单样式 */
+.api-config-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-group input, .form-group select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.form-group small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* API状态指示器 */
+.api-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #dc2626;
+    transition: background-color 0.3s ease;
+}
+
+.status-dot.connected {
+    background: #16a34a;
+}
+
+.status-dot.connecting {
+    background: #f59e0b;
+    animation: pulse 1.5s infinite;
+}
+
+.status-text {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.btn-test-connection {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-test-connection:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+.btn-test-connection:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 表单操作按钮 */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-save-config {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-save-config:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+.btn-reset-config {
+    background: #6b7280;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-reset-config:hover {
+    background: #4b5563;
+    transform: translateY(-1px);
+}
+
+/* 极昼模式下的API配置样式 */
+body.extreme-mode .api-status {
+    background: linear-gradient(135deg, rgba(16, 16, 37, 0.8), rgba(26, 26, 53, 0.9));
+    border: 1px solid rgba(0, 184, 212, 0.3);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.2);
+}
+
+body.extreme-mode .btn-api-config {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-api-config:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.5);
+}
+
+body.extreme-mode .btn-test-connection {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-test-connection:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.5);
+}
+
+body.extreme-mode .btn-save-config {
+    background: linear-gradient(135deg, #06d6a0, #05c78f);
+    box-shadow: 0 0 10px rgba(6, 214, 160, 0.3);
+}
+
+body.extreme-mode .btn-save-config:hover {
+    background: linear-gradient(135deg, #05c78f, #04b480);
+    box-shadow: 0 0 15px rgba(6, 214, 160, 0.5);
+}
+
+/* 头像上传样式 */
+.user-avatar {
+    position: relative;
+    display: inline-block;
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.upload-avatar-btn {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.user-avatar:hover .upload-avatar-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.upload-avatar-btn:hover {
+    background: var(--hover-color);
+    transform: scale(1.1);
+}
+
+/* 头像上传模态框样式 */
+.avatar-upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.avatar-preview {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-select-avatar, .btn-crop-avatar, .btn-save-avatar {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-select-avatar:hover, .btn-crop-avatar:hover, .btn-save-avatar:hover {
+    background: var(--hover-color);
+    transform: translateY(-1px);
+}
+
+.btn-crop-avatar:disabled, .btn-save-avatar:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.upload-tips {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.upload-tips small {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* 深色模式下选择图片区域样式 */
+body.night-mode .upload-tips,
+body.extreme-mode .upload-tips {
+    color: #000000;
+}
+
+body.night-mode .upload-tips small,
+body.extreme-mode .upload-tips small {
+    color: #333333;
+}
+
+body.night-mode .btn-select-avatar,
+body.extreme-mode .btn-select-avatar {
+    color: #000000;
+    background: #ffffff;
+    border: 2px solid #000000;
+}
+
+body.night-mode .btn-select-avatar:hover,
+body.extreme-mode .btn-select-avatar:hover {
+    background: #f0f0f0;
+    color: #000000;
+}
+
+/* 评论功能样式 */
+.comments-section {
+    margin-top: 15px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 15px;
+}
+
+.comments-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.comment-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-author {
+    font-weight: bold;
+    font-size: 14px;
+    color: #495057;
+    margin-bottom: 4px;
+}
+
+.comment-text {
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.comment-time {
+    font-size: 12px;
+    color: #adb5bd;
+    margin-top: 4px;
+}
+
+.comment-input {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.comment-text {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    min-height: 60px;
+}
+
+.comment-text:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.btn-submit-comment {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-submit-comment:hover {
+    background-color: #218838;
+}
+
+.btn-submit-comment:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.no-ideas {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 40px 20px;
+    font-size: 16px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+body.night-mode .no-ideas {
+    color: #9ca3af;
+    background-color: #374151;
+}
+
+body.extreme-mode .no-ideas {
+    color: #81d4fa;
+    background-color: rgba(16, 16, 37, 0.8);
+}
+
+.no-comments {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 20px;
+    font-size: 14px;
+}
+
+body.night-mode .no-comments {
+    color: #9ca3af;
+}
+
+body.extreme-mode .no-comments {
+    color: #81d4fa;
+}
+
+/* 主题模式下的评论样式适配 */
+body.night-mode .comment-item {
+    background-color: #374151;
+}
+
+body.night-mode .comment-author {
+    color: #e5e7eb;
+}
+
+body.night-mode .comment-text {
+    color: #d1d5db;
+}
+
+body.night-mode .comment-text {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+body.extreme-mode .comment-item {
+    background-color: rgba(16, 16, 37, 0.8);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+}
+
+body.extreme-mode .comment-author {
+    color: #00b8d4;
+}
+
+body.extreme-mode .comment-text {
+    color: #e0f7fa;
+}
+
+body.extreme-mode .comment-text {
+    background-color: rgba(16, 16, 37, 0.9);
+    border-color: rgba(0, 184, 212, 0.3);
+    color: #e0f7fa;
+}
+
+body.extreme-mode .comment-text:focus {
+    border-color: #00b8d4;
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.3);
+}
+
+/* 极昼模式下的头像上传样式 */
+body.extreme-mode .avatar-preview {
+    border: 3px solid rgba(0, 184, 212, 0.4);
+    box-shadow: 0 0 20px rgba(0, 184, 212, 0.2);
+}
+
+body.extreme-mode .btn-select-avatar,
+body.extreme-mode .btn-crop-avatar,
+body.extreme-mode .btn-save-avatar {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-select-avatar:hover,
+body.extreme-mode .btn-crop-avatar:hover,
+body.extreme-mode .btn-save-avatar:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.5);
+}
+
+/* 个人资料按钮样式 */
+.btn-profile {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-profile:hover {
+    background: var(--hover-color);
+    transform: translateY(-1px);
+}
+
+/* 个人资料模态框样式 */
+.profile-modal-content {
+    max-width: 600px;
+    width: 90%;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-avatar-section .avatar-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+}
+
+.profile-avatar-section .avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-change-avatar {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-change-avatar:hover {
+    background: var(--hover-color);
+    transform: translateY(-1px);
+}
+
+.profile-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.stat-value {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-save-profile {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-save-profile:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+.btn-reset-profile {
+    background: #6b7280;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-reset-profile:hover {
+    background: #4b5563;
+    transform: translateY(-1px);
+}
+
+/* 主题模式下的个人资料样式适配 */
+body.night-mode .profile-stats {
+    background: #1f2937;
+}
+
+body.night-mode .stat-item {
+    background: #374151;
+    border-color: #4b5563;
+}
+
+body.extreme-mode .profile-stats {
+    background: rgba(16, 16, 37, 0.8);
+}
+
+body.extreme-mode .stat-item {
+    background: rgba(26, 26, 53, 0.9);
+    border-color: rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .stat-value {
+    color: #00b8d4;
+}
+
+body.extreme-mode .btn-profile {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-profile:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.5);
+}
+
+body.extreme-mode .btn-change-avatar {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-change-avatar:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.5);
+}
+
+body.extreme-mode .btn-save-profile {
+    background: linear-gradient(135deg, #06d6a0, #05c78f);
+    box-shadow: 0 0 10px rgba(6, 214, 160, 0.3);
+}
+
+body.extreme-mode .btn-save-profile:hover {
+    background: linear-gradient(135deg, #05c78f, #04b480);
+    box-shadow: 0 0 15px rgba(6, 214, 160, 0.5);
+}
+
+/* 个人资料编辑功能样式 */
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-edit-profile {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-edit-profile:hover {
+    background: var(--hover-color);
+    transform: translateY(-1px);
+}
+
+.form-group input:read-only,
+.form-group textarea:read-only {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+.form-group input:not(:read-only),
+.form-group textarea:not(:read-only) {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    cursor: text;
+}
+
+.btn-cancel-edit {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel-edit:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* 主题模式下的编辑功能样式适配 */
+body.night-mode .btn-edit-profile {
+    background: #3b82f6;
+}
+
+body.night-mode .btn-edit-profile:hover {
+    background: #2563eb;
+}
+
+body.extreme-mode .btn-edit-profile {
+    background: linear-gradient(135deg, #00b8d4, #0097a7);
+    box-shadow: 0 0 10px rgba(0, 184, 212, 0.3);
+}
+
+body.extreme-mode .btn-edit-profile:hover {
+    background: linear-gradient(135deg, #0097a7, #00838f);
+    box-shadow: 0 0 15px rgba(0, 184, 212, 0.5);
+}
+
+body.extreme-mode .btn-cancel-edit {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+body.extreme-mode .btn-cancel-edit:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}

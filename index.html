@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI编程学习平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 本地AI系统 - 无需外部依赖 -->
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeHub</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">探索</a>
+                <a href="#">学习资源</a>
+                <a href="#">交易市场</a>
+                <a href="#">社区</a>
+                <a href="#" id="ai-companion-link">AI伴学</a>
+            </div>
+            <div class="user-controls">
+                <div class="wallet-info">
+                    <span class="token-balance"><i class="fas fa-coins"></i> 0 CODE</span>
+                </div>
+                <div class="theme-switcher">
+                    <button id="theme-day" class="theme-btn active"><i class="fas fa-sun"></i></button>
+                    <button id="theme-night" class="theme-btn"><i class="fas fa-moon"></i></button>
+                    <button id="theme-extreme" class="theme-btn"><i class="fas fa-bolt"></i></button>
+                </div>
+                <button id="connectWallet" class="btn-connect">连接钱包</button>
+                <div class="user-avatar">
+                    <img src="images/avatar.svg" alt="用户头像" id="user-avatar">
+                    <button id="upload-avatar-btn" class="upload-avatar-btn" title="上传头像">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧边栏 - 社区过滤器 -->
+            <div class="sidebar-left">
+                <div class="filter-section">
+                    <h3>技术分类</h3>
+                    <div class="filter-options">
+                        <label><input type="checkbox" value="javascript"> JavaScript</label>
+                        <label><input type="checkbox" value="python"> Python</label>
+                        <label><input type="checkbox" value="java"> Java</label>
+                        <label><input type="checkbox" value="csharp"> C#</label>
+                        <label><input type="checkbox" value="web3"> Web3</label>
+                        <label><input type="checkbox" value="blockchain"> 区块链</label>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>价格范围</h3>
+                    <div class="price-range">
+                        <input type="range" id="price-slider" min="0" max="1000" value="1000">
+                        <div class="price-display">≤ <span id="max-price">1000</span> CODE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中央内容 - 想法和资源列表 -->
+            <div class="content-center">
+                <!-- 发布框 -->
+                <div class="publish-box">
+                    <div class="publish-header">
+                        <h3>分享你的想法</h3>
+                    </div>
+                    <div class="publish-content">
+                        <textarea id="idea-content" placeholder="分享你的编程想法、技巧或问题..."></textarea>
+                        <div class="publish-options">
+                            <div class="tech-selector">
+                                <label>选择技术标签：</label>
+                                <select id="tech-tag">
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="java">Java</option>
+                                    <option value="csharp">C#</option>
+                                    <option value="web3">Web3</option>
+                                    <option value="blockchain">区块链</option>
+                                </select>
+                            </div>
+                            <div class="price-setting">
+                                <label>设置价格：</label>
+                                <input type="number" id="idea-price" min="0" value="0" placeholder="0 CODE">
+                                <span>CODE</span>
+                            </div>
+                            <button id="publish-idea" class="btn-publish">发布想法</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 想法列表 -->
+                <div class="ideas-list" id="ideas-list">
+                    <!-- 想法卡片将通过JavaScript动态生成 -->
+                    <div class="idea-card" data-idea-id="idea-1">
+                        <div class="idea-header">
+                            <div class="author-info">
+                                <img src="images/avatar.svg" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <h4 class="author-name">匿名用户</h4>
+                                    <span class="post-time">5分钟前</span>
+                                </div>
+                            </div>
+                            <div class="idea-tags">
+                                <span class="tag javascript">JavaScript</span>
+                                <span class="price-tag">10 CODE</span>
+                            </div>
+                        </div>
+                        <div class="idea-content">
+                            <h3>如何优化JavaScript性能？分享几个实用技巧</h3>
+                            <p>在前端开发中，性能优化是一个重要话题。今天我想分享几个提升JavaScript执行效率的方法...</p>
+                            <pre><code>// 使用requestAnimationFrame代替setTimeout进行动画
+gfunction animate() {
+  // 动画逻辑
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);</code></pre>
+                        </div>
+                        <div class="idea-actions">
+                            <button class="btn-like"><i class="far fa-thumbs-up"></i> 点赞</button>
+                            <button class="btn-comment"><i class="far fa-comment"></i> 评论</button>
+                            <button class="btn-buy">购买查看</button>
+                        </div>
+                        
+                        <!-- 评论区域 -->
+                        <div class="comments-section" style="display: none;">
+                            <div class="comments-list" id="comments-idea-1">
+                                <!-- 评论将动态添加到这里 -->
+                            </div>
+                            <div class="comment-input">
+                                <textarea class="comment-text" placeholder="写下你的评论..." rows="2"></textarea>
+                                <button class="btn-submit-comment">发表评论</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧边栏 - 用户信息和虚拟币操作 -->
+            <div class="sidebar-right">
+                <!-- 用户信息卡片 -->
+                <div class="user-card">
+                    <div class="user-info">
+                        <img src="images/avatar.svg" alt="用户头像" class="user-card-avatar">
+                        <div class="user-details">
+                            <h3 id="username">未连接钱包</h3>
+                            <div class="user-balance">
+                                <span><i class="fas fa-coins"></i> CODE余额: </span>
+                                <span id="user-token-balance">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wallet-address" id="wallet-address">--</div>
+                    <button id="btn-profile" class="btn-profile">个人资料</button>
+                </div>
+
+                <!-- 虚拟币操作 -->
+                <div class="token-operations">
+                    <h3>虚拟币操作</h3>
+                    <div class="operation-buttons">
+                        <button id="btn-recharge" class="btn-recharge">充值</button>
+                        <button id="btn-withdraw" class="btn-withdraw">提现</button>
+                    </div>
+                </div>
+
+                <!-- 热门内容 -->
+                <div class="trending-section">
+                    <h3>热门内容</h3>
+                    <div class="trending-list">
+                        <div class="trending-item">
+                            <span class="rank">1</span>
+                            <div class="trending-info">
+                                <p>Web3智能合约开发指南</p>
+                                <span class="trending-price">50 CODE</span>
+                            </div>
+                        </div>
+                        <div class="trending-item">
+                            <span class="rank">2</span>
+                            <div class="trending-info">
+                                <p>Python数据分析实战</p>
+                                <span class="trending-price">30 CODE</span>
+                            </div>
+                        </div>
+                        <div class="trending-item">
+                            <span class="rank">3</span>
+                            <div class="trending-info">
+                                <p>React性能优化技巧</p>
+                                <span class="trending-price">20 CODE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 砂狼白子AI伴学模块 -->
+        <div id="ai-companion-section" class="ai-companion-section">
+            <div class="companion-container">
+                <div class="companion-header">
+                    <h3><i class="fas fa-robot"></i> 砂狼白子 AI 伴学</h3>
+                    <div class="companion-controls">
+                        <button id="api-config-btn" class="btn-api-config" title="API配置">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button id="close-companion" class="close-btn">&times;</button>
+                    </div>
+                </div>
+                <div class="companion-content">
+                    <div class="character-image">
+                        <img src="images/shiroko-ai.png" alt="砂狼白子" id="character-image">
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message character-message">
+                                <p>你好！我是砂狼白子，很高兴能陪你一起学习编程。有什么问题都可以问我哦！</p>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="user-message" placeholder="输入你的问题或代码..." autocomplete="off">
+                            <button id="send-message" class="btn-send"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-assistant">
+                    <div class="code-header">
+                        <h4>代码助手</h4>
+                        <div class="code-actions">
+                            <button id="explain-code" class="btn-code-action">解释代码</button>
+                            <button id="optimize-code" class="btn-code-action">优化代码</button>
+                            <button id="debug-code" class="btn-code-action">调试问题</button>
+                        </div>
+                    </div>
+                    <textarea id="code-input" placeholder="粘贴你的代码在这里..."></textarea>
+                    <div class="code-output" id="code-output">
+                        <!-- AI生成的代码解释或优化结果将显示在这里 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 充值模态框 -->
+        <div class="modal" id="recharge-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>充值CODE币</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-options">
+                        <label>选择充值金额：</label>
+                        <div class="amount-options">
+                            <button class="amount-btn">10 CODE</button>
+                            <button class="amount-btn">50 CODE</button>
+                            <button class="amount-btn">100 CODE</button>
+                            <button class="amount-btn">500 CODE</button>
+                        </div>
+                        <div class="custom-amount">
+                            <input type="number" id="custom-amount" placeholder="自定义金额">
+                        </div>
+                        <button class="btn-confirm-recharge">确认充值</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提现模态框 -->
+        <div class="modal" id="withdraw-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>提现CODE币</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="withdraw-options">
+                        <label>提现金额：</label>
+                        <input type="number" id="withdraw-amount" placeholder="输入提现金额">
+                        <p>可用余额：<span id="available-balance">0</span> CODE</p>
+                        <label>提现地址：</label>
+                        <input type="text" id="withdraw-address" placeholder="输入钱包地址">
+                        <button class="btn-confirm-withdraw">确认提现</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DeepSeek API配置模态框 -->
+        <div class="modal" id="api-config-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-key"></i> DeepSeek API 配置</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="api-config-form">
+                        <div class="form-group">
+                            <label for="api-key-input">API密钥：</label>
+                            <input type="password" id="api-key-input" placeholder="输入你的DeepSeek API密钥">
+                            <small>密钥将安全存储在本地浏览器中</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="api-base-url">API基础URL：</label>
+                            <input type="text" id="api-base-url" value="https://api.deepseek.com" placeholder="API基础URL">
+                            <small>默认使用DeepSeek官方API地址</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="model-select">模型选择：</label>
+                            <select id="model-select">
+                                <option value="deepseek-chat">DeepSeek Chat</option>
+                                <option value="deepseek-coder">DeepSeek Coder</option>
+                                <option value="deepseek-r1">DeepSeek R1</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="max-tokens">最大生成长度：</label>
+                            <input type="number" id="max-tokens" value="2048" min="100" max="4096">
+                        </div>
+                        <div class="form-group">
+                            <label for="temperature">温度参数：</label>
+                            <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.7">
+                            <span id="temperature-value">0.7</span>
+                        </div>
+                        <div class="api-status">
+                            <div class="status-indicator" id="api-status-indicator">
+                                <span class="status-dot"></span>
+                                <span class="status-text">未连接</span>
+                            </div>
+                            <button id="test-api-connection" class="btn-test-connection">测试连接</button>
+                        </div>
+                        <div class="form-actions">
+                            <button id="save-api-config" class="btn-save-config">保存配置</button>
+                            <button id="reset-api-config" class="btn-reset-config">重置</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 头像上传模态框 -->
+        <div class="modal" id="avatar-upload-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-camera"></i> 上传头像</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="avatar-upload-form">
+                        <div class="avatar-preview">
+                            <img id="avatar-preview" src="images/avatar.svg" alt="头像预览">
+                        </div>
+                        <div class="upload-options">
+                            <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+                            <button id="select-avatar-btn" class="btn-select-avatar">选择图片</button>
+                            <button id="crop-avatar" class="btn-crop-avatar" disabled>裁剪图片</button>
+                            <button id="save-avatar" class="btn-save-avatar" disabled>保存头像</button>
+                            <button id="cancel-avatar" class="btn-cancel-avatar">取消</button>
+                        </div>
+                        <div class="upload-tips">
+                            <p><small>支持格式：JPG、PNG、GIF</small></p>
+                            <p><small>建议尺寸：200x200像素</small></p>
+                            <p><small>最大文件大小：2MB</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人资料模态框 -->
+        <div class="modal" id="profile-modal">
+            <div class="modal-content profile-modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-user"></i> 个人资料</h3>
+                    <div class="profile-header-actions">
+                        <button id="edit-profile-btn" class="btn-edit-profile">
+                            <i class="fas fa-edit"></i> 编辑
+                        </button>
+                        <span class="close-modal">&times;</span>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="profile-form">
+                        <div class="profile-avatar-section">
+                            <div class="avatar-preview">
+                                <img id="profile-avatar" src="images/avatar.svg" alt="头像">
+                            </div>
+                            <button id="change-avatar-btn" class="btn-change-avatar">更换头像</button>
+                        </div>
+                        
+                        <div class="profile-info-section">
+                            <div class="form-group">
+                                <label for="profile-username">用户名：</label>
+                                <input type="text" id="profile-username" placeholder="请输入用户名" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-email">邮箱：</label>
+                                <input type="email" id="profile-email" placeholder="请输入邮箱地址" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-bio">个人简介：</label>
+                                <textarea id="profile-bio" placeholder="介绍一下自己吧~" readonly></textarea>
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">CODE余额：</span>
+                                    <span class="stat-value" id="profile-balance">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">注册时间：</span>
+                                    <span class="stat-value" id="profile-created">--</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">发布想法：</span>
+                                    <span class="stat-value" id="profile-ideas">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">收到点赞：</span>
+                                    <span class="stat-value" id="profile-likes">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions" id="profile-actions" style="display: none;">
+                            <button id="save-profile" class="btn-save-profile">保存资料</button>
+                            <button id="reset-profile" class="btn-reset-profile">重置</button>
+                            <button id="cancel-edit" class="btn-cancel-edit">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2023 CodeHub - Web3编程学习社区 | 分享知识，创造价值</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+</body>
+</html>
